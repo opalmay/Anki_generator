@@ -33,7 +33,12 @@ jobs:
         env:
           # Pages serves the site from /<repo>/, so assets need that prefix.
           BASE_PATH: /${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v5
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Create the Pages site on first run instead of failing when it
+          # has never been enabled in repository settings.
+          enablement: true
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
