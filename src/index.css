@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+html {
+  background-color: var(--color-stone-50);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
