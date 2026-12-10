@@ -20,17 +20,17 @@ export function SettingsPanel({ settings, onSave, onClose }: Props) {
   };
 
   return (
-    <div className="bg-white rounded-lg border border-stone-200 p-4 mb-6 shadow-sm">
+    <div className="bg-ctp-base rounded-lg border border-ctp-surface0 p-4 mb-6 shadow-sm">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-medium flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-stone-500" /> Settings
+          <KeyRound className="w-4 h-4 text-ctp-subtext0" /> Settings
         </h2>
-        <button onClick={onClose} aria-label="Close settings" className="p-1 hover:bg-stone-100 rounded">
+        <button onClick={onClose} aria-label="Close settings" className="p-1 hover:bg-ctp-surface0 rounded">
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      <label className="text-xs text-stone-500 font-medium" htmlFor="api-key">
+      <label className="text-xs text-ctp-subtext0 font-medium" htmlFor="api-key">
         Anthropic API key
       </label>
       <div className="flex gap-2 mt-1 mb-1">
@@ -42,21 +42,21 @@ export function SettingsPanel({ settings, onSave, onClose }: Props) {
           placeholder="sk-ant-..."
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 p-2 border border-stone-200 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+          className="flex-1 p-2 bg-ctp-mantle text-ctp-text border border-ctp-surface0 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ctp-mauve/40 focus:border-ctp-mauve"
         />
         <button
           onClick={() => setReveal((r) => !r)}
           aria-label={reveal ? 'Hide key' : 'Show key'}
-          className="px-2 border border-stone-200 rounded hover:bg-stone-50"
+          className="px-2 border border-ctp-surface0 rounded text-ctp-subtext0 hover:bg-ctp-surface0 hover:text-ctp-text"
         >
           {reveal ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
       </div>
-      <p className="text-xs text-stone-500 mb-4">
+      <p className="text-xs text-ctp-subtext0 mb-4">
         Stored in this browser's local storage and sent only to api.anthropic.com. Nothing is
         uploaded anywhere else — this site has no backend. Get a key at{' '}
         <a
-          className="underline hover:text-stone-900"
+          className="text-ctp-blue underline hover:text-ctp-sapphire"
           href="https://console.anthropic.com/settings/keys"
           target="_blank"
           rel="noreferrer"
@@ -66,14 +66,14 @@ export function SettingsPanel({ settings, onSave, onClose }: Props) {
         .
       </p>
 
-      <label className="text-xs text-stone-500 font-medium" htmlFor="model">
+      <label className="text-xs text-ctp-subtext0 font-medium" htmlFor="model">
         Model
       </label>
       <select
         id="model"
         value={model}
         onChange={(e) => setModel(e.target.value)}
-        className="w-full mt-1 mb-4 p-2 border border-stone-200 rounded text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+        className="w-full mt-1 mb-4 p-2 bg-ctp-mantle text-ctp-text border border-ctp-surface0 rounded text-sm focus:outline-none focus:ring-2 focus:ring-ctp-mauve/40 focus:border-ctp-mauve"
       >
         {MODELS.map((m) => (
           <option key={m.id} value={m.id}>
@@ -84,7 +84,7 @@ export function SettingsPanel({ settings, onSave, onClose }: Props) {
 
       <button
         onClick={save}
-        className="inline-flex items-center gap-2 px-4 py-2 bg-stone-900 text-white text-sm font-medium rounded-md hover:bg-stone-800"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-ctp-mauve text-ctp-crust text-sm font-medium rounded-md hover:bg-ctp-lavender"
       >
         <Check className="w-4 h-4" /> Save
       </button>

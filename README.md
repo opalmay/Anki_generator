@@ -56,6 +56,18 @@ appear as they're written. For Opus and Sonnet the request also enables Anthropi
 server-side refusal fallback, so a false-positive policy decline is retried on another
 model instead of failing.
 
+## Theme
+
+The interface uses [Catppuccin Macchiato](https://github.com/catppuccin/catppuccin). The
+full palette is declared once as Tailwind theme tokens in `src/index.css`, so every colour
+in the app is a `ctp-*` utility (`bg-ctp-base`, `text-ctp-subtext0`, `border-ctp-surface0`)
+and no raw hex appears in a component.
+
+Surfaces go `mantle` (page) → `base` (cards) → `surface0`/`surface1` (borders, hover).
+Mauve is the accent; Basic cards are tagged yellow, Cloze blue, destructive actions red.
+To switch flavour, replace the hex values in the `@theme` block with another Catppuccin
+flavour — nothing else needs to change.
+
 ## Development
 
 ```bash

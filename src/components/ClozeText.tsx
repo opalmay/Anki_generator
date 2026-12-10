@@ -18,7 +18,7 @@ export function ClozeText({ text }: { text: string }) {
     nodes.push(
       <span
         key={`${m.index}-${m[1]}`}
-        className="bg-blue-100 text-blue-900 px-1 rounded font-medium"
+        className="bg-ctp-blue/20 text-ctp-blue px-1 rounded font-medium"
         title={m[3] ? `hint: ${m[3]}` : `c${m[1]}`}
       >
         [{m[2]}]

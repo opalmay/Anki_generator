@@ -143,18 +143,18 @@ export default function App() {
   const deleteCard = (id: string) => setCards((prev) => prev.filter((c) => c.id !== id));
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
+    <div className="min-h-screen bg-ctp-mantle text-ctp-text">
       <div className="max-w-4xl mx-auto px-4 py-8">
         <header className="mb-8 flex items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-serif font-bold tracking-tight">Anki German</h1>
-            <p className="text-sm text-stone-600 mt-1">B2–C1 cards — generate, edit, export.</p>
+            <p className="text-sm text-ctp-subtext0 mt-1">B2–C1 cards — generate, edit, export.</p>
           </div>
           <div className="flex items-center gap-2">
             {canInstall && (
               <button
                 onClick={() => void install()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-stone-200 rounded-md hover:bg-stone-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ctp-base border border-ctp-surface0 rounded-md hover:bg-ctp-surface0"
               >
                 <DownloadCloud className="w-3.5 h-3.5" /> Install
               </button>
@@ -164,8 +164,8 @@ export default function App() {
               aria-label="Settings"
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md ${
                 settings.apiKey
-                  ? 'bg-white border-stone-200 hover:bg-stone-50'
-                  : 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200'
+                  ? 'bg-ctp-base border-ctp-surface0 hover:bg-ctp-surface0'
+                  : 'bg-ctp-yellow/15 border-ctp-yellow/40 text-ctp-yellow hover:bg-ctp-yellow/25'
               }`}
             >
               <SettingsIcon className="w-3.5 h-3.5" />
@@ -185,27 +185,27 @@ export default function App() {
           />
         )}
 
-        <div className="bg-white rounded-lg border border-stone-200 p-4 mb-6 shadow-sm">
+        <div className="bg-ctp-base rounded-lg border border-ctp-surface0 p-4 mb-6 shadow-sm">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={PLACEHOLDER}
             aria-label="Card request"
-            className="w-full min-h-[150px] p-3 border border-stone-200 rounded-md text-sm font-mono resize-y focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+            className="w-full min-h-[150px] p-3 bg-ctp-mantle text-ctp-text border border-ctp-surface0 rounded-md text-sm font-mono resize-y focus:outline-none focus:ring-2 focus:ring-ctp-mauve/40 focus:border-ctp-mauve"
             disabled={loading}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void generate();
             }}
           />
           <div className="flex items-center justify-between gap-3 mt-3">
-            <div className="text-xs text-stone-500">
+            <div className="text-xs text-ctp-subtext0">
               {cards.length} card{cards.length !== 1 ? 's' : ''} saved · ⌘/Ctrl+Enter to generate
             </div>
             <div className="flex gap-2">
               {loading && (
                 <button
                   onClick={cancel}
-                  className="px-3 py-2 text-sm font-medium border border-stone-200 rounded-md hover:bg-stone-50"
+                  className="px-3 py-2 text-sm font-medium border border-ctp-surface0 rounded-md hover:bg-ctp-surface0"
                 >
                   Cancel
                 </button>
@@ -213,7 +213,7 @@ export default function App() {
               <button
                 onClick={() => void generate()}
                 disabled={loading || !prompt.trim()}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-stone-900 text-white text-sm font-medium rounded-md hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-ctp-mauve text-ctp-crust text-sm font-medium rounded-md hover:bg-ctp-lavender disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -226,39 +226,39 @@ export default function App() {
           </div>
 
           {loading && streamed && (
-            <pre className="mt-3 p-3 bg-stone-100 border border-stone-200 rounded text-xs font-mono whitespace-pre-wrap max-h-48 overflow-auto text-stone-600">
+            <pre className="mt-3 p-3 bg-ctp-mantle border border-ctp-surface0 rounded text-xs font-mono whitespace-pre-wrap max-h-48 overflow-auto text-ctp-subtext0">
               {streamed.slice(-1200)}
             </pre>
           )}
 
           {error && (
-            <div className="mt-3 px-3 py-2 bg-red-50 border border-red-200 rounded text-sm text-red-800">
+            <div className="mt-3 px-3 py-2 bg-ctp-red/10 border border-ctp-red/30 rounded text-sm text-ctp-red">
               {error}
             </div>
           )}
 
           {rawOutput && (
-            <div className="mt-3 border border-stone-300 rounded">
-              <div className="flex items-center justify-between px-3 py-2 bg-stone-100 border-b border-stone-300">
-                <span className="text-xs font-medium text-stone-600">
+            <div className="mt-3 border border-ctp-surface1 rounded">
+              <div className="flex items-center justify-between px-3 py-2 bg-ctp-mantle border-b border-ctp-surface1">
+                <span className="text-xs font-medium text-ctp-subtext0">
                   Raw model output ({rawOutput.length} chars) — parse failed here
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => void copyText(rawOutput)}
-                    className="text-xs px-2 py-0.5 bg-white border border-stone-300 rounded hover:bg-stone-50"
+                    className="text-xs px-2 py-0.5 bg-ctp-base border border-ctp-surface1 rounded hover:bg-ctp-surface0"
                   >
                     Copy
                   </button>
                   <button
                     onClick={() => setRawOutput(null)}
-                    className="text-xs px-2 py-0.5 text-stone-500 hover:text-stone-900"
+                    className="text-xs px-2 py-0.5 text-ctp-subtext0 hover:text-ctp-text"
                   >
                     Dismiss
                   </button>
                 </div>
               </div>
-              <pre className="p-3 text-xs font-mono whitespace-pre-wrap overflow-auto max-h-72 text-stone-800">
+              <pre className="p-3 text-xs font-mono whitespace-pre-wrap overflow-auto max-h-72 text-ctp-text">
                 {rawOutput}
               </pre>
             </div>
@@ -267,7 +267,7 @@ export default function App() {
 
         {cards.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <div className="flex bg-white border border-stone-200 rounded-md overflow-hidden">
+            <div className="flex bg-ctp-base border border-ctp-surface0 rounded-md overflow-hidden">
               {(
                 [
                   ['all', `All (${cards.length})`],
@@ -279,7 +279,7 @@ export default function App() {
                   key={key}
                   onClick={() => setFilter(key)}
                   className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                    filter === key ? 'bg-stone-900 text-white' : 'text-stone-700 hover:bg-stone-100'
+                    filter === key ? 'bg-ctp-mauve text-ctp-crust' : 'text-ctp-subtext1 hover:bg-ctp-surface0'
                   }`}
                 >
                   {label}
@@ -290,7 +290,7 @@ export default function App() {
             {counts.basic > 0 && (
               <button
                 onClick={() => openExport('basic')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-stone-200 rounded-md hover:bg-stone-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ctp-base border border-ctp-surface0 rounded-md hover:bg-ctp-surface0"
               >
                 <Download className="w-3.5 h-3.5" /> Basic .txt
               </button>
@@ -298,7 +298,7 @@ export default function App() {
             {counts.cloze > 0 && (
               <button
                 onClick={() => openExport('cloze')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-stone-200 rounded-md hover:bg-stone-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-ctp-base border border-ctp-surface0 rounded-md hover:bg-ctp-surface0"
               >
                 <Download className="w-3.5 h-3.5" /> Cloze .txt
               </button>
@@ -307,8 +307,8 @@ export default function App() {
               onClick={clearAll}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                 confirmClear
-                  ? 'bg-red-600 text-white hover:bg-red-700'
-                  : 'text-stone-500 hover:text-red-600'
+                  ? 'bg-ctp-red text-ctp-crust hover:bg-ctp-maroon'
+                  : 'text-ctp-subtext0 hover:text-ctp-red'
               }`}
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -318,8 +318,8 @@ export default function App() {
         )}
 
         {cards.length === 0 ? (
-          <div className="text-center py-16 text-stone-500">
-            <BookOpen className="w-10 h-10 mx-auto mb-3 text-stone-300" />
+          <div className="text-center py-16 text-ctp-subtext0">
+            <BookOpen className="w-10 h-10 mx-auto mb-3 text-ctp-overlay0" />
             <p className="text-sm">No cards yet. Describe what you want to learn above.</p>
           </div>
         ) : (
@@ -335,7 +335,7 @@ export default function App() {
           </div>
         )}
 
-        <footer className="mt-12 pt-6 border-t border-stone-200 text-xs text-stone-500 space-y-1">
+        <footer className="mt-12 pt-6 border-t border-ctp-surface0 text-xs text-ctp-subtext0 space-y-1">
           <p>
             <strong>Import to Anki:</strong> File → Import → select the .txt file. Header lines
             auto-configure note type and tags column.

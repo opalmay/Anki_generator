@@ -4,8 +4,8 @@ import type { Card } from '../types';
 import { ClozeText } from './ClozeText';
 
 const TYPE_COLORS: Record<Card['type'], string> = {
-  basic: 'bg-amber-100 text-amber-900 border-amber-200',
-  cloze: 'bg-blue-100 text-blue-900 border-blue-200',
+  basic: 'bg-ctp-yellow/15 text-ctp-yellow border-ctp-yellow/30',
+  cloze: 'bg-ctp-blue/20 text-ctp-blue border-ctp-blue/30',
 };
 
 interface Props {
@@ -40,8 +40,8 @@ function fromDraft(card: Card, draft: Draft): Card {
 }
 
 const field =
-  'w-full mt-1 mb-3 p-2 border border-stone-200 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500';
-const label = 'text-xs text-stone-500 font-medium';
+  'w-full mt-1 mb-3 p-2 bg-ctp-mantle text-ctp-text border border-ctp-surface0 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ctp-mauve/40 focus:border-ctp-mauve';
+const label = 'text-xs text-ctp-subtext0 font-medium';
 
 export function CardRow({ card, onChange, onDelete }: Props) {
   const [editing, setEditing] = useState(false);
@@ -59,7 +59,7 @@ export function CardRow({ card, onChange, onDelete }: Props) {
 
   if (editing) {
     return (
-      <div className="bg-white rounded-lg border-2 border-amber-400 p-4 shadow-sm">
+      <div className="bg-ctp-base rounded-lg border-2 border-ctp-mauve p-4 shadow-sm">
         <div className="flex items-center justify-between mb-3">
           <span className={`text-xs font-mono px-2 py-0.5 rounded border ${TYPE_COLORS[card.type]}`}>
             {card.type}
@@ -68,14 +68,14 @@ export function CardRow({ card, onChange, onDelete }: Props) {
             <button
               onClick={save}
               aria-label="Save card"
-              className="p-1.5 text-green-700 hover:bg-green-50 rounded"
+              className="p-1.5 text-ctp-green hover:bg-ctp-green/10 rounded"
             >
               <Check className="w-4 h-4" />
             </button>
             <button
               onClick={() => setEditing(false)}
               aria-label="Cancel editing"
-              className="p-1.5 text-stone-500 hover:bg-stone-100 rounded"
+              className="p-1.5 text-ctp-subtext0 hover:bg-ctp-surface0 rounded"
             >
               <X className="w-4 h-4" />
             </button>
@@ -130,14 +130,14 @@ export function CardRow({ card, onChange, onDelete }: Props) {
           type="text"
           value={draft.tags}
           onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
-          className="w-full mt-1 p-2 border border-stone-200 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"
+          className="w-full mt-1 p-2 bg-ctp-mantle text-ctp-text border border-ctp-surface0 rounded text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ctp-mauve/40 focus:border-ctp-mauve"
         />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg border border-stone-200 p-4 shadow-sm hover:border-stone-300 transition-colors group">
+    <div className="bg-ctp-base rounded-lg border border-ctp-surface0 p-4 shadow-sm hover:border-ctp-surface1 transition-colors group">
       <div className="flex items-start justify-between mb-2">
         <span className={`text-xs font-mono px-2 py-0.5 rounded border ${TYPE_COLORS[card.type]}`}>
           {card.type}
@@ -146,14 +146,14 @@ export function CardRow({ card, onChange, onDelete }: Props) {
           <button
             onClick={startEdit}
             aria-label="Edit card"
-            className="p-1.5 text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded"
+            className="p-1.5 text-ctp-subtext0 hover:text-ctp-text hover:bg-ctp-surface0 rounded"
           >
             <Edit2 className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onDelete}
             aria-label="Delete card"
-            className="p-1.5 text-stone-500 hover:text-red-600 hover:bg-red-50 rounded"
+            className="p-1.5 text-ctp-subtext0 hover:text-ctp-red hover:bg-ctp-red/10 rounded"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -163,37 +163,37 @@ export function CardRow({ card, onChange, onDelete }: Props) {
       {card.type === 'basic' ? (
         <div className="space-y-2">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-stone-400 font-medium mb-0.5">Front</div>
+            <div className="text-[10px] uppercase tracking-wider text-ctp-overlay1 font-medium mb-0.5">Front</div>
             <div className="text-sm whitespace-pre-wrap">{card.front}</div>
           </div>
-          <div className="border-t border-stone-100 pt-2">
-            <div className="text-[10px] uppercase tracking-wider text-stone-400 font-medium mb-0.5">Back</div>
+          <div className="border-t border-ctp-surface0 pt-2">
+            <div className="text-[10px] uppercase tracking-wider text-ctp-overlay1 font-medium mb-0.5">Back</div>
             <div className="text-sm whitespace-pre-wrap font-medium">{card.back}</div>
           </div>
         </div>
       ) : (
         <div className="space-y-2">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-stone-400 font-medium mb-0.5">Text</div>
+            <div className="text-[10px] uppercase tracking-wider text-ctp-overlay1 font-medium mb-0.5">Text</div>
             <div className="text-sm font-medium">
               <ClozeText text={card.text} />
             </div>
           </div>
           {card.extra && (
-            <div className="border-t border-stone-100 pt-2">
-              <div className="text-[10px] uppercase tracking-wider text-stone-400 font-medium mb-0.5">Extra</div>
-              <div className="text-sm whitespace-pre-wrap text-stone-600">{card.extra}</div>
+            <div className="border-t border-ctp-surface0 pt-2">
+              <div className="text-[10px] uppercase tracking-wider text-ctp-overlay1 font-medium mb-0.5">Extra</div>
+              <div className="text-sm whitespace-pre-wrap text-ctp-subtext0">{card.extra}</div>
             </div>
           )}
         </div>
       )}
 
       {card.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1 mt-3 pt-2 border-t border-stone-100">
+        <div className="flex flex-wrap gap-1 mt-3 pt-2 border-t border-ctp-surface0">
           {card.tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-1 text-[11px] text-stone-600 bg-stone-100 px-1.5 py-0.5 rounded font-mono"
+              className="inline-flex items-center gap-1 text-[11px] text-ctp-subtext0 bg-ctp-mantle px-1.5 py-0.5 rounded font-mono"
             >
               <Tag className="w-2.5 h-2.5" />
               {tag}
